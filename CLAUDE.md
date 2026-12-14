@@ -55,8 +55,8 @@ ctext 每篇頁面的層級：
 可直接用的 JS（在 ctext 頁面用 `javascript_tool` 執行）：
 
 ```js
-// 篇頁：列出第 N 章的段號和原文（N 改成要的章號）
-const N=3;const rows=[...document.querySelectorAll('tr[id^=n]')].filter(tr=>tr.textContent.includes('打開字典'));const out=[];let ch=0;for(const tr of rows){const tds=[...tr.querySelectorAll('td')];const m=tds[0].textContent.trim().match(/^(\d+)/);if(m)ch=+m[1];if(ch===N)out.push(tr.id+' | '+tds[tds.length-1].textContent.trim());if(ch>N)break}out.join('\n')
+// 篇頁：列出第 N 章的段號和原文（N 是篇內章序，跟檔名一致；ctext 標的章號是跨篇累計的，不要用）
+const N=3;const rows=[...document.querySelectorAll('tr[id^=n]')].filter(tr=>tr.textContent.includes('打開字典'));const out=[];let ch=0;for(const tr of rows){const tds=[...tr.querySelectorAll('td')];const m=tds[0].textContent.trim().match(/^(\d+)/);if(m)ch++;if(ch===N)out.push(tr.id+' | '+tds[tds.length-1].textContent.trim());if(ch>N)break}out.join('\n')
 
 // 字典頁：每個詞的注音和義項（只取注音，去掉拼音）
 [...document.querySelectorAll('a.tn')].map(a=>{const div=a.querySelector('span div, div');const b=div&&div.querySelector('b');const w=[...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();if(!div)return w;return w+'【'+(b?b.textContent.trim().replace(/^[a-zà-ǜüǖǘǚ\s]+/,''):'')+'】'+div.textContent.replace(b?b.textContent:'','').trim().slice(0,70)}).join('\n')
