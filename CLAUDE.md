@@ -4,6 +4,7 @@
 
 ## 成品
 
+- 網站（GitHub Pages）：https://mingxin10.github.io/mengzi/ ，repo https://github.com/MingXin10/mengzi ，從 main 根目錄發布。commit 後 `git push` 就會更新網站。這個 repo 的 commit email 用 GitHub noreply 信箱（已設在 repo 的 git config），不要用公司信箱。
 - HTML artifact「孟子」：https://claude.ai/artifact/6hux4JszVPitLs77LHHbmj（slug `2e341342-f42c-4f5c-8337-82ca72facfca`）
 - 檔案（全部照原路徑發布成 artifact 的檔案）：
   - `index.html`：只有頁面骨架。
@@ -102,7 +103,7 @@ const N=3;const rows=[...document.querySelectorAll('tr[id^=n]')].filter(tr=>tr.t
 2. 每次開工先看 `chapters/` 有哪些章，從下一章接著做（照篇序、章序）。
 3. 這章寫完就 build 並發布，在對話中列出這章所有「拿不準」的地方（字典和上下文對不上、讀音有疑問），等我確認。
    回報時，每個標了注音的字都附一行查證結果，格式：`字（注音）：教育部 ✓／✗（沒收這個義項）｜集注：…｜ctext：…`。沒查到教育部的，不能 build 和發布。
-4. 這章確認後，commit 一次（例：`feat: add Liang Hui Wang I chapter 3`），再開始下一章。
+4. 這章確認後，commit 一次（例：`feat: add Liang Hui Wang I chapter 3`）並 `git push`，再開始下一章。
 
 目前進度：看 `chapters/` 和 git log，從最後一章的下一章接著做。
 
